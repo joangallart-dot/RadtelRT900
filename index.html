@@ -66,7 +66,7 @@
 <header>
   <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
-  <span class="versio" data-t="versio">Versió 0.3.4 · lectura i escriptura</span>
+  <span class="versio" data-t="versio">Versió 0.3.5 · lectura i escriptura</span>
   <div class="idiomes">
     <button id="btnCa" type="button">Català</button>
     <button id="btnEs" type="button">Castellano</button>
@@ -145,13 +145,13 @@
 const TEXT = {
 ca: {
   titol:"Programador Radtel RT-900", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"Versió 0.3.4 · lectura i escriptura", abans:"Abans de començar",
+  versio:"Versió 0.3.5 · lectura i escriptura", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
   pas4:"Llegeix primer els canals i descarrega la còpia de seguretat. Després edita i escriu.",
   notaVersio:"En escriure s'envien tots els blocs de canals ocupats, VFO, ajustos i DTMF (aquest walkie esborra la resta si només se n'escriu un); la calibració no es toca. Les dades no surten del teu mòbil.",
-  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta, llegeix el walkie i descarrega la còpia de l'estat actual; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta, llegeix el walkie i descarrega la còpia de l'estat actual en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals, després de descarregar la còpia. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"{n} ajust(os) canviat(s): {llista}", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
+  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta i llegeix el walkie; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta i llegeix el walkie en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"{n} ajust(os) canviat(s): {llista}", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
   connectatA:"Connectat a {nom}", walkie:"walkie",
   connecta:"🔵 Connecta amb el walkie",
   mostraTots:"No el veig a la llista: mostra tots els dispositius",
@@ -167,7 +167,7 @@ ca: {
   buidaInterrogants:"🧹 Buida els noms amb «????»",
   nomsBuidats:"Noms netejats: {n}. Revisa la taula i prem escriure.",
   escriuWalkie:"⬆️ Escriu els canvis al walkie",
-  escriuNota:"Per escriure cal haver llegit els canals i descarregat la còpia en aquesta sessió. En acabar, el walkie pot reiniciar-se i desconnectar el Bluetooth: torna a connectar i llegeix per comprovar-ho.",
+  escriuNota:"Per escriure cal haver llegit el walkie en aquesta sessió. La còpia de seguretat és opcional, però recomanable de tant en tant. En acabar, el walkie pot reiniciar-se i desconnectar el Bluetooth: torna a connectar i llegeix per comprovar-ho.",
   senseCanvis:"Cap canvi pendent.",
   canvisPendents:"{n} canal(s) canviat(s): {llista}",
   calCopia:"Descarrega primer la còpia de seguretat per poder escriure.",
@@ -212,18 +212,18 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.3.4, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.3.5, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
   titol:"Programador Radtel RT-900", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"Versión 0.3.4 · lectura y escritura", abans:"Antes de empezar",
+  versio:"Versión 0.3.5 · lectura y escritura", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
   pas4:"Lee primero los canales y descarga la copia de seguridad. Después edita y escribe.",
   notaVersio:"Al escribir se envían todos los bloques de canales ocupados, VFO, ajustes y DTMF (este walkie borra el resto si solo se escribe uno); la calibración no se toca. Los datos no salen de tu móvil.",
-  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta, lee el walkie y descarga la copia del estado actual; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta, lee el walkie y descarga la copia del estado actual en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales, después de descargar la copia. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"{n} ajuste(s) cambiado(s): {llista}", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
+  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta y lee el walkie; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta y lee el walkie en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"{n} ajuste(s) cambiado(s): {llista}", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
   connectatA:"Conectado a {nom}", walkie:"walkie",
   connecta:"🔵 Conecta con el walkie",
   mostraTots:"No lo veo en la lista: muestra todos los dispositivos",
@@ -239,7 +239,7 @@ es: {
   buidaInterrogants:"🧹 Vacía los nombres con «????»",
   nomsBuidats:"Nombres limpiados: {n}. Revisa la tabla y pulsa escribir.",
   escriuWalkie:"⬆️ Escribe los cambios en el walkie",
-  escriuNota:"Para escribir hay que haber leído los canales y descargado la copia en esta sesión. Al terminar, el walkie puede reiniciarse y desconectar el Bluetooth: vuelve a conectar y lee para comprobarlo.",
+  escriuNota:"Para escribir hay que haber leído el walkie en esta sesión. La copia de seguridad es opcional, pero recomendable de vez en cuando. Al terminar, el walkie puede reiniciarse y desconectar el Bluetooth: vuelve a conectar y lee para comprobarlo.",
   senseCanvis:"Ningún cambio pendiente.",
   canvisPendents:"{n} canal(es) cambiado(s): {llista}",
   calCopia:"Descarga primero la copia de seguridad para poder escribir.",
@@ -284,7 +284,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.3.4, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.3.5, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -602,8 +602,8 @@ function actualitzaEscriptura() {
   if (ajCanvis.length) parts.push(t("ajustosCanviats", { n: ajCanvis.length,
     llista: ajCanvis.map(a => a.nom[lang] || a.nom.ca).join(", ") }));
   $("canvisText").textContent = !parts.length ? t("senseCanvis")
-    : parts.join(" · ") + (copiaDescarregada ? "" : " " + t("calCopia"));
-  $("btnEscriu").disabled = !((canvis.length || ajCanvis.length) && connectat && llegit && copiaDescarregada && identConeguda);
+    : parts.join(" · ");
+  $("btnEscriu").disabled = !((canvis.length || ajCanvis.length) && connectat && llegit && identConeguda);
   actualitzaRestaura();
   document.querySelectorAll("#cosCanals tr").forEach(tr => {
     tr.classList.toggle("canviat", canvis.includes(Number(tr.dataset.num)));
@@ -775,11 +775,11 @@ function actualitzaRestaura() {
   const btn = $("btnRestaura"); if (!btn) return;
   const connectat = dispositiu && dispositiu.gatt.connected;
   const blocs = blocsDiferents(copiaRestaura);
-  btn.disabled = !(copiaRestaura && blocs.length && connectat && llegit && copiaDescarregada && identConeguda);
+  btn.disabled = !(copiaRestaura && blocs.length && connectat && llegit && identConeguda);
   if (copiaRestaura)
     $("restauraText").textContent = t("copiaTriada", { nom: copiaRestauraNom,
       n: canalsOcupats(copiaRestaura), blocs: blocs.length }) +
-      (llegit && copiaDescarregada ? "" : " " + t("restauraCalLlegir"));
+      (llegit ? "" : " " + t("restauraCalLlegir"));
 }
 async function restauraWalkie() {
   netejaError();
