@@ -66,7 +66,7 @@
 <header>
   <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
-  <span class="versio" data-t="versio">Versió 0.3.1 · lectura i escriptura</span>
+  <span class="versio" data-t="versio">Versió 0.3.2 · lectura i escriptura</span>
   <div class="idiomes">
     <button id="btnCa" type="button">Català</button>
     <button id="btnEs" type="button">Castellano</button>
@@ -145,7 +145,7 @@
 const TEXT = {
 ca: {
   titol:"Programador Radtel RT-900", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"Versió 0.3.1 · lectura i escriptura", abans:"Abans de començar",
+  versio:"Versió 0.3.2 · lectura i escriptura", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
@@ -198,7 +198,7 @@ ca: {
   intentSalutacio:"Salutació al walkie, intent {i}…",
   noRespon:"El walkie no respon a la salutació. Comprova que el Bluetooth del menú 47 està activat, que l'app de Radtel està tancada i apaga i torna a encendre el walkie.",
   identWalkie:"Identificació del walkie: {hex}",
-  identConeguda:"Identificació coneguda: RT-900 BT (firmware tipus V1.20P, 999 canals).",
+  reintentBloc:"El bloc {adreca} no ha confirmat (intent {i}); torno a provar…", identConeguda:"Identificació coneguda: RT-900 BT (firmware tipus V1.20P, 999 canals).",
   identDesconeguda:"Identificació no reconeguda: pot ser un altre firmware. Continuo només en lectura.",
   modePreparat:"Mode lectura preparat. Llegint la memòria…",
   llegint:"Llegint… {pct}% (no tanquis la pàgina ni apaguis el walkie)",
@@ -212,12 +212,12 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.3.1, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.3.2, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
   titol:"Programador Radtel RT-900", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"Versión 0.3.1 · lectura y escritura", abans:"Antes de empezar",
+  versio:"Versión 0.3.2 · lectura y escritura", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
@@ -270,7 +270,7 @@ es: {
   intentSalutacio:"Saludo al walkie, intento {i}…",
   noRespon:"El walkie no responde al saludo. Comprueba que el Bluetooth del menú 47 está activado, que la app de Radtel está cerrada y apaga y vuelve a encender el walkie.",
   identWalkie:"Identificación del walkie: {hex}",
-  identConeguda:"Identificación conocida: RT-900 BT (firmware tipo V1.20P, 999 canales).",
+  reintentBloc:"El bloque {adreca} no ha confirmado (intento {i}); vuelvo a probar…", identConeguda:"Identificación conocida: RT-900 BT (firmware tipo V1.20P, 999 canales).",
   identDesconeguda:"Identificación no reconocida: puede ser otro firmware. Continúo solo en lectura.",
   modePreparat:"Modo lectura preparado. Leyendo la memoria…",
   llegint:"Leyendo… {pct}% (no cierres la página ni apagues el walkie)",
@@ -284,7 +284,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.3.1, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.3.2, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -454,6 +454,7 @@ async function entraModeProgramacio() {
                      "01 00 01 80 04 00 05 20 02 00 02 60 01 03 30 04"];
   identConeguda = conegudes.includes(identText);
   registra(identConeguda ? t("identConeguda") : t("identDesconeguda"));
+  await espera(400); rx = []; // drena una possible identificació duplicada
   const send = [...new TextEncoder().encode("SEND "), 0x01, 0x01, ...Array(18).fill(0)];
   await escriu(send);
   await esperaAck(3000, t("preparacio"));
@@ -494,10 +495,21 @@ async function llegeixBloc(adreca) {
 }
 async function escriuBloc(adreca, dades) {
   const adr = "0x" + adreca.toString(16).toUpperCase();
-  rx = [];
-  await escriu([0x57, (adreca >> 8) & 0xff, adreca & 0xff, 0x40, ...xifra([...dades])]);
-  try { await esperaAck(4000, t("bloc", { adreca: adr })); }
-  catch (e) { throw new Error(t("noBlocEscriure", { adreca: adr, error: e.message })); }
+  let ultimError = null;
+  for (let intent = 1; intent <= 3; intent++) {
+    rx = [];
+    await escriu([0x57, (adreca >> 8) & 0xff, adreca & 0xff, 0x40, ...xifra([...dades])]);
+    try {
+      await esperaAck(8000, t("bloc", { adreca: adr }));
+      await espera(150); // pausa entre blocs: el Bluetooth de PC és més lent
+      return;
+    } catch (e) {
+      ultimError = e;
+      registra(t("reintentBloc", { adreca: adr, i: intent }));
+      await espera(600); rx = [];
+    }
+  }
+  throw new Error(t("noBlocEscriure", { adreca: adr, error: ultimError.message }));
 }
 
 function freqMHz(bytes) {
