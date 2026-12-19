@@ -66,7 +66,7 @@
 <header>
   <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
-  <span class="versio" data-t="versio">Versió 0.3.3 · lectura i escriptura</span>
+  <span class="versio" data-t="versio">Versió 0.3.4 · lectura i escriptura</span>
   <div class="idiomes">
     <button id="btnCa" type="button">Català</button>
     <button id="btnEs" type="button">Castellano</button>
@@ -145,7 +145,7 @@
 const TEXT = {
 ca: {
   titol:"Programador Radtel RT-900", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"Versió 0.3.3 · lectura i escriptura", abans:"Abans de començar",
+  versio:"Versió 0.3.4 · lectura i escriptura", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
@@ -212,12 +212,12 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.3.3, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.3.4, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
   titol:"Programador Radtel RT-900", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"Versión 0.3.3 · lectura y escritura", abans:"Antes de empezar",
+  versio:"Versión 0.3.4 · lectura y escritura", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
@@ -284,7 +284,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.3.3, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.3.4, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -760,9 +760,15 @@ function blocsDiferents(copia) {
     }
   return blocs;
 }
+function canalOcupat(img, c) {
+  const o = c * 32;
+  const buitFF = img[o] === 0xff && img[o+1] === 0xff && img[o+2] === 0xff && img[o+3] === 0xff;
+  const buit00 = img[o] === 0 && img[o+1] === 0 && img[o+2] === 0 && img[o+3] === 0;
+  return !buitFF && !buit00;
+}
 function canalsOcupats(img) {
   let n = 0;
-  for (let c = 0; c < 999; c++) if (img[c * 32] !== 0xff) n++;
+  for (let c = 0; c < 999; c++) if (canalOcupat(img, c)) n++;
   return n;
 }
 function actualitzaRestaura() {
@@ -799,7 +805,7 @@ async function restauraWalkie() {
       $("progresText").textContent = t("escrivint", { pct });
     }
     for (const a of blocs) imatge.set(copiaRestaura.slice(a, a + 0x40), a);
-    llegit = false; copiaDescarregada = false;
+    llegit = true; copiaDescarregada = true; // imatge coneguda: només cal reconnectar
     decodificaCanals(imatge);
     ajustosValors = null; ajustosOrig = null;
     mostraCanals(true);
@@ -868,7 +874,7 @@ function blocsSegurs(imgNova, imgActual) {
   let ultim = 0;
   for (let c = 0; c < 999; c++) {
     const o = c * 32;
-    const ocupat = imgNova[o] !== 0xff || (imgActual && imgActual[o] !== 0xff);
+    const ocupat = canalOcupat(imgNova, c) || (imgActual && canalOcupat(imgActual, c));
     if (ocupat) ultim = Math.max(ultim, o - (o % 0x40));
   }
   const blocs = [];
@@ -914,7 +920,7 @@ async function escriuWalkie() {
       $("progresText").textContent = t("escrivint", { pct });
     }
     imatge = nova;
-    llegit = false; copiaDescarregada = false;
+    llegit = true; copiaDescarregada = true; // imatge coneguda: només cal reconnectar
     decodificaCanals(imatge);
     ajustosValors = null; ajustosOrig = null;
     mostraCanals(true);
