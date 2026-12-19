@@ -66,7 +66,7 @@
 <header>
   <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
-  <span class="versio" data-t="versio">Versió 0.3.2 · lectura i escriptura</span>
+  <span class="versio" data-t="versio">Versió 0.3.3 · lectura i escriptura</span>
   <div class="idiomes">
     <button id="btnCa" type="button">Català</button>
     <button id="btnEs" type="button">Castellano</button>
@@ -145,12 +145,12 @@
 const TEXT = {
 ca: {
   titol:"Programador Radtel RT-900", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"Versió 0.3.2 · lectura i escriptura", abans:"Abans de començar",
+  versio:"Versió 0.3.3 · lectura i escriptura", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
   pas4:"Llegeix primer els canals i descarrega la còpia de seguretat. Després edita i escriu.",
-  notaVersio:"Només s'escriuen els blocs dels canals i ajustos que hagis canviat; la calibració no es toca. Les dades no surten del teu mòbil.",
+  notaVersio:"En escriure s'envien tots els blocs de canals ocupats, VFO, ajustos i DTMF (aquest walkie esborra la resta si només se n'escriu un); la calibració no es toca. Les dades no surten del teu mòbil.",
   installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta, llegeix el walkie i descarrega la còpia de l'estat actual; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta, llegeix el walkie i descarrega la còpia de l'estat actual en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals, després de descarregar la còpia. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"{n} ajust(os) canviat(s): {llista}", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
   connectatA:"Connectat a {nom}", walkie:"walkie",
   connecta:"🔵 Connecta amb el walkie",
@@ -212,17 +212,17 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.3.2, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.3.3, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
   titol:"Programador Radtel RT-900", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"Versión 0.3.2 · lectura y escritura", abans:"Antes de empezar",
+  versio:"Versión 0.3.3 · lectura y escritura", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
   pas4:"Lee primero los canales y descarga la copia de seguridad. Después edita y escribe.",
-  notaVersio:"Solo se escriben los bloques de los canales y ajustes que hayas cambiado; la calibración no se toca. Los datos no salen de tu móvil.",
+  notaVersio:"Al escribir se envían todos los bloques de canales ocupados, VFO, ajustes y DTMF (este walkie borra el resto si solo se escribe uno); la calibración no se toca. Los datos no salen de tu móvil.",
   installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta, lee el walkie y descarga la copia del estado actual; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta, lee el walkie y descarga la copia del estado actual en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales, después de descargar la copia. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"{n} ajuste(s) cambiado(s): {llista}", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
   connectatA:"Conectado a {nom}", walkie:"walkie",
   connecta:"🔵 Conecta con el walkie",
@@ -284,7 +284,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.3.2, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.3.3, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -779,8 +779,9 @@ async function restauraWalkie() {
   netejaError();
   if (!copiaRestaura) return;
   if (!identConeguda) { mostraError(t("identNoConegudaEscriure")); return; }
-  const blocs = blocsDiferents(copiaRestaura);
-  if (!blocs.length) return;
+  const blocsDif = blocsDiferents(copiaRestaura);
+  if (!blocsDif.length) return;
+  const blocs = blocsSegurs(copiaRestaura, imatge);
   if (!confirm(t("confirmaRestaura", { blocs: blocs.length, nom: copiaRestauraNom,
       n: canalsOcupats(copiaRestaura) }))) return;
   $("btnRestaura").disabled = true; $("btnEscriu").disabled = true; $("btnLlegeix").disabled = true;
@@ -859,6 +860,24 @@ async function llegeixWalkie() {
   }
 }
 
+
+// IMPORTANT (comprovat 2026-12-19): aquest firmware, si només s'escriu un bloc
+// de canals, esborra la resta de canals. Cal escriure SEMPRE tots els blocs de
+// canals fins a l'últim ocupat, més VFO (0x8000), ajustos (0x9000) i DTMF (0xA000..).
+function blocsSegurs(imgNova, imgActual) {
+  let ultim = 0;
+  for (let c = 0; c < 999; c++) {
+    const o = c * 32;
+    const ocupat = imgNova[o] !== 0xff || (imgActual && imgActual[o] !== 0xff);
+    if (ocupat) ultim = Math.max(ultim, o - (o % 0x40));
+  }
+  const blocs = [];
+  for (let a = 0; a <= ultim; a += 0x40) blocs.push(a);
+  blocs.push(0x8000, 0x9000);
+  for (let a = 0xa000; a < 0xa140; a += 0x40) blocs.push(a);
+  return blocs;
+}
+
 async function escriuWalkie() {
   netejaError();
   const canvis = canalsCanviats();
@@ -883,12 +902,7 @@ async function escriuWalkie() {
   try {
     if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen").catch(() => null);
     const nova = codificaImatge();
-    const blocs = [];
-    for (let adreca = 0; adreca < 0x7ce0; adreca += 0x40) {
-      for (let i = 0; i < 0x40; i++)
-        if (nova[adreca + i] !== imatge[adreca + i]) { blocs.push(adreca); break; }
-    }
-    if (ajCanvis.length) blocs.push(0x9000);
+    const blocs = blocsSegurs(nova, imatge);
     await entraModeProgramacio();
     enMode = true;
     if (!identConeguda) throw new Error(t("identNoConegudaEscriure"));
