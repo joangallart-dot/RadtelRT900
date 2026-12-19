@@ -124,6 +124,12 @@
     text-shadow:0 2px 0 rgba(242,168,29,.45); letter-spacing:.5px; margin:4px 0 14px; }
   #panell-registre .autor b { color:#d98a00; }
   .barraEscriu progress { height:16px; margin:4px 0 8px; }
+  #globus { position:fixed; z-index:60; display:none; max-width:min(340px,86vw);
+    background:rgba(10,24,38,.96); color:#eef6fc; border:1px solid #2c5a7c;
+    border-left:5px solid var(--ambre); border-radius:12px; padding:12px 14px;
+    font-size:.93rem; line-height:1.5; box-shadow:0 10px 28px rgba(0,0,0,.45);
+    pointer-events:none; }
+  [data-globus] { cursor:help; }
 </style>
 </head>
 <body>
@@ -137,7 +143,7 @@
   </div>
   <div class="capcalera">
     <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
-    <span class="versio" data-t="versio">v0.4.7</span>
+    <span class="versio" data-t="versio">v0.4.8</span>
     <button id="btnInstallaCap" type="button" data-t="installaCurt"></button>
   </div>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
@@ -154,6 +160,7 @@
     <span class="indicador" id="indCopia" style="display:none"></span>
   </div>
 </nav>
+<div id="globus"></div>
 <main>
 <div id="panell-home">
   <section class="targeta">
@@ -252,7 +259,7 @@
 const TEXT = {
 ca: {
   titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canals", canvisPendents:"{n} canal(s) canviat(s): {llista}", indCanals:"📻 Canals", indAjustos:"⚙️ Ajustos", copiaPendent:"💾 Còpia pendent", copiaFeta:"💾 Còpia feta", connectat:"Connectat", netejaNoms:"🧹 Neteja tots els noms", esborraTots:"🗑️ Esborra totes les memòries", confirmaNeteja:"S'esborraran els noms de tots els canals (les freqüències queden). Continuo?", confirmaEsborraTots:"S'esborraran TOTS els canals del walkie quan escriguis. Continuo?", nomsNetejats:"Noms netejats: {n}. Prem Escriu per guardar-ho al walkie.", totsEsborrats:"Tots els canals marcats per esborrar. Prem Escriu per guardar-ho al walkie.", installaCurt:"📲 Accés directe", pestAjustos:"Ajustos", pestRegistre:"Registre", canalsBuit:"Primer connecta i llegeix el walkie a la pestanya Home.", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"v0.4.7", abans:"Abans de començar",
+  versio:"v0.4.8", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
@@ -319,12 +326,12 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.4.7, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.4.8, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
   titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canales", canvisPendents:"{n} canal(es) cambiado(s): {llista}", indCanals:"📻 Canales", indAjustos:"⚙️ Ajustes", copiaPendent:"💾 Copia pendiente", copiaFeta:"💾 Copia hecha", connectat:"Conectado", netejaNoms:"🧹 Limpia todos los nombres", esborraTots:"🗑️ Borra todas las memorias", confirmaNeteja:"Se borrarán los nombres de todos los canales (las frecuencias quedan). ¿Continúo?", confirmaEsborraTots:"Se borrarán TODOS los canales del walkie cuando escribas. ¿Continúo?", nomsNetejats:"Nombres limpiados: {n}. Pulsa Escribir para guardarlo en el walkie.", totsEsborrats:"Todos los canales marcados para borrar. Pulsa Escribir para guardarlo en el walkie.", installaCurt:"📲 Acceso directo", pestAjustos:"Ajustes", pestRegistre:"Registro", canalsBuit:"Primero conecta y lee el walkie en la pestaña Home.", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"v0.4.7", abans:"Antes de empezar",
+  versio:"v0.4.8", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
@@ -391,7 +398,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.4.7, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.4.8, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -439,9 +446,11 @@ function aplicaIdioma(nou) {
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-th]").forEach(el => el.innerHTML = t(el.dataset.th));
   document.querySelectorAll(".ajuda").forEach(el => {
-    const sec = el.closest("section"); if (sec) sec.title = el.textContent;
+    const sec = el.closest("section");
+    const cap = sec && sec.querySelector("h2");
+    if (cap) cap.dataset.globus = el.textContent;
   });
-  $("btnInstallaCap").title = t("installaNota");
+  $("btnInstallaCap").dataset.globus = t("installaNota");
   $("btnCa").classList.toggle("actiu", lang === "ca");
   $("btnEs").classList.toggle("actiu", lang === "es");
   $("estat").textContent = estatClau === "connectatA"
@@ -1214,6 +1223,27 @@ $("btnInstallaCap").onclick = async () => {
 };
 aplicaIdioma(lang);
 actualitzaEscriptura();
+(function () {
+  const g = $("globus");
+  function mostra(el) {
+    g.textContent = el.dataset.globus;
+    g.style.display = "block";
+    const r = el.getBoundingClientRect();
+    const x = Math.min(Math.max(8, r.left), innerWidth - g.offsetWidth - 8);
+    let y = r.bottom + 10;
+    if (y + g.offsetHeight > innerHeight - 8) y = r.top - g.offsetHeight - 10;
+    g.style.left = x + "px"; g.style.top = Math.max(8, y) + "px";
+  }
+  document.addEventListener("mouseover", ev => {
+    const el = ev.target.closest("[data-globus]");
+    if (el) mostra(el); else g.style.display = "none";
+  });
+  document.addEventListener("focusin", ev => {
+    const el = ev.target.closest && ev.target.closest("[data-globus]");
+    if (el) mostra(el);
+  });
+  document.addEventListener("scroll", () => g.style.display = "none", true);
+})();
 registra(t("paginaCarregada"));
 if (!navigator.bluetooth) registra(t("avisNoBluetooth"));
 </script>
