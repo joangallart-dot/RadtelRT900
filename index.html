@@ -5,74 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Programador Radtel RT-900</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0b2a4a">
+<meta name="theme-color" content="#0e2a3f">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <style>
   * { box-sizing: border-box; }
+  :root { --navy:#0e2a3f; --navy2:#16405e; --ambre:#f2a81d; --ambre2:#ffb63e;
+          --fons:#eef4f9; --text:#14232f; --suau:#5a7184; --vora:#d7e3ee; }
   body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-         background: linear-gradient(160deg,#0b2a4a,#123f6d 45%,#0e5a5a); color:#10202f; min-height:100vh; }
-  header { color:#fff; padding:20px 16px 8px; text-align:center; }
-  header h1 { margin:0; font-size:1.55rem; text-shadow:0 2px 6px rgba(0,0,0,.45); }
-  header p { margin:6px 0 0; opacity:.92; }
-  .versio { display:inline-block; margin-top:8px; background:#ffb703; color:#402e00;
-            font-weight:700; border-radius:999px; padding:3px 12px; font-size:.85rem; }
-  .idiomes { margin-top:12px; display:flex; gap:8px; justify-content:center; }
-  .idiomes button { width:auto; margin:0; padding:9px 20px; border-radius:999px;
-                    background:rgba(255,255,255,.18); color:#fff; border:2px solid rgba(255,255,255,.55);
+         background:var(--fons); color:var(--text); min-height:100vh; }
+  header { background:linear-gradient(150deg,var(--navy) 0%,var(--navy2) 75%);
+           color:#fff; padding:26px 16px 22px; text-align:center;
+           border-bottom:5px solid var(--ambre); }
+  header h1 { margin:0; font-size:clamp(1.4rem,4.5vw,2.1rem); letter-spacing:.2px; }
+  header p { margin:8px 0 0; opacity:.9; font-size:clamp(.95rem,2.5vw,1.05rem); }
+  .versio { display:inline-block; margin-top:12px; background:var(--ambre); color:#3a2700;
+            font-weight:800; border-radius:999px; padding:4px 14px; font-size:.85rem; }
+  .idiomes { margin-top:14px; display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .idiomes button { width:auto; margin:0; padding:9px 22px; border-radius:999px;
+                    background:transparent; color:#fff; border:2px solid rgba(255,255,255,.55);
                     font-size:.95rem; }
-  .idiomes button.actiu { background:#ffb703; color:#402e00; border-color:#ffb703; }
-  main { max-width:860px; margin:0 auto; padding:12px 12px 40px; }
-  .targeta { background:#fff; border-radius:16px; padding:16px; margin:12px 0;
-             box-shadow:0 6px 20px rgba(0,0,0,.28); }
-  .targeta h2 { margin:0 0 10px; font-size:1.1rem; }
-  ol { margin:6px 0; padding-left:22px; line-height:1.55; }
-  button { display:block; width:100%; border:0; border-radius:12px; padding:15px;
-           font-size:1.05rem; font-weight:700; margin:10px 0; cursor:pointer; }
-  button:disabled { opacity:.45; cursor:default; }
-  .principal { background:linear-gradient(90deg,#0077b6,#00a896); color:#fff; }
-  .secundari { background:#e8f1f8; color:#0b3a5c; }
+  .idiomes button.actiu { background:var(--ambre); color:#3a2700; border-color:var(--ambre); }
+  main { max-width:1080px; margin:0 auto; padding:14px clamp(10px,3vw,24px) 44px; }
+  .targeta { background:#fff; border:1px solid var(--vora); border-radius:18px;
+             padding:clamp(14px,3vw,22px); margin:14px 0;
+             box-shadow:0 4px 16px rgba(14,42,63,.08); }
+  .targeta h2 { margin:0 0 12px; font-size:1.12rem; color:var(--navy);
+                border-bottom:3px solid var(--ambre); padding-bottom:8px; }
+  ol { margin:6px 0; padding-left:22px; line-height:1.6; }
+  button { display:block; width:100%; border:0; border-radius:13px; padding:15px;
+           font-size:1.05rem; font-weight:800; margin:10px 0; cursor:pointer;
+           transition:filter .15s; }
+  button:hover:not(:disabled) { filter:brightness(1.07); }
+  button:disabled { opacity:.42; cursor:default; }
+  .principal { background:linear-gradient(90deg,var(--navy2),#1d6f8e); color:#fff; }
+  .secundari { background:#e8eff5; color:var(--navy); border:1px solid var(--vora); }
   .escriu { background:linear-gradient(90deg,#e76f51,#d62828); color:#fff; }
   .perill { background:#fdecec; color:#8c1d1d; }
-  #estat { font-weight:700; font-size:1.05rem; }
+  #estat { font-weight:800; font-size:1.05rem; color:var(--navy); }
   #error { display:none; background:#fdecec; border:2px solid #d62828; color:#7a1414;
            border-radius:12px; padding:12px; margin:10px 0; white-space:pre-wrap; word-break:break-word; }
-  progress { width:100%; height:22px; }
+  progress { width:100%; height:22px; accent-color:var(--ambre); }
   #registre { width:100%; height:190px; font-family:ui-monospace,monospace; font-size:.78rem;
-              border:1px solid #b9c9d6; border-radius:10px; padding:8px; background:#f4f8fb; }
-  .taula { overflow-x:auto; }
-  table { border-collapse:collapse; width:100%; font-size:.9rem; }
-  th,td { border-bottom:1px solid #dde7ef; padding:6px 4px; text-align:left; white-space:nowrap; }
-  th { background:#e8f1f8; }
-  td input, td select { font-size:.92rem; padding:7px 5px; border:1px solid #b9c9d6;
-                        border-radius:8px; background:#fff; }
-  td input.nom { width:118px; }
-  td input.freq { width:104px; }
-  tr.canviat { background:#fff3d6; }
+              border:1px solid var(--vora); border-radius:10px; padding:8px; background:#f7fafc; }
+  .taula { overflow-x:auto; -webkit-overflow-scrolling:touch; border:1px solid var(--vora);
+           border-radius:12px; }
+  table { border-collapse:collapse; width:100%; min-width:640px; font-size:.92rem; }
+  th,td { border-bottom:1px solid #e3ecf3; padding:7px 5px; text-align:left; white-space:nowrap; }
+  th { background:var(--navy); color:#fff; }
+  tbody tr:nth-child(even) { background:#f7fafc; }
+  td input, td select { font-size:.94rem; padding:8px 6px; border:1px solid #b9c9d6;
+                        border-radius:8px; background:#fff; max-width:100%; }
+  td input.nom { width:128px; }
+  td input.freq { width:108px; }
+  tr.canviat { background:#fff3d6 !important; }
   tr.esborrat td { opacity:.45; text-decoration:line-through; }
   .btnPetit { width:auto; display:inline-block; padding:8px 10px; margin:0; font-size:.95rem;
               border-radius:9px; background:#fdecec; color:#8c1d1d; }
-  .nota { color:#44586a; font-size:.92rem; line-height:1.45; }
-  #canvisText { font-weight:700; }
+  .nota { color:var(--suau); font-size:.93rem; line-height:1.5; }
+  #canvisText { font-weight:800; color:var(--navy); }
+  #llistaAjustos { display:grid; grid-template-columns:1fr; gap:0 28px; }
+  @media (min-width:760px) { #llistaAjustos { grid-template-columns:1fr 1fr; } }
   .ajust { display:flex; align-items:center; justify-content:space-between; gap:12px;
-           padding:8px 0; border-bottom:1px solid #dde7ef; }
+           padding:8px 6px; border-bottom:1px solid #e3ecf3; border-radius:8px; }
   .ajust label { flex:1; font-size:.95rem; }
-  .ajust select { width:52%; max-width:300px; font-size:.95rem; padding:9px 6px;
+  .ajust select { width:50%; max-width:260px; font-size:.95rem; padding:9px 6px;
                   border:1px solid #b9c9d6; border-radius:8px; background:#fff; }
   .ajust.canviat { background:#fff3d6; }
+  @media (max-width:520px) {
+    button { padding:14px 10px; font-size:1rem; }
+    .ajust { flex-direction:column; align-items:stretch; gap:5px; }
+    .ajust select { width:100%; max-width:none; }
+  }
+  nav.pestanyes { position:sticky; top:0; z-index:20; display:flex; gap:4px;
+                  background:var(--navy); padding:8px clamp(8px,3vw,24px) 0;
+                  justify-content:center; flex-wrap:wrap; }
+  nav.pestanyes button { width:auto; margin:0; padding:11px clamp(12px,4vw,30px);
+                         border-radius:12px 12px 0 0; background:rgba(255,255,255,.14);
+                         color:#dbe8f2; font-size:1rem; }
+  nav.pestanyes button.activa { background:var(--fons); color:var(--navy);
+                                box-shadow:inset 0 4px 0 var(--ambre); }
+  .autor { margin-top:10px; font-size:.92rem; opacity:.95; letter-spacing:.4px; }
+  .autor b { color:var(--ambre2); }
+  .barraEscriu { position:sticky; top:52px; z-index:15; background:#fff;
+                 padding:6px 0 2px; border-bottom:1px solid var(--vora); margin-bottom:10px; }
+  .barraEscriu button { margin:6px 0; }
+  header { position:relative; padding:16px 16px 14px; }
+  .capcalera { display:flex; align-items:center; justify-content:center; gap:14px; flex-wrap:wrap; }
+  .capcalera .versio { margin-top:0; }
+  .idiomaMenu { position:absolute; top:10px; right:12px; }
+  .idiomaMenu > button { width:auto; margin:0; padding:7px 12px; border-radius:999px;
+    background:rgba(255,255,255,.16); color:#fff; border:1.5px solid rgba(255,255,255,.55);
+    font-size:.88rem; }
+  .idiomaOpcions { display:none; position:absolute; right:0; top:42px; background:#fff;
+    border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,.3); padding:6px; z-index:30; min-width:140px; }
+  .idiomaOpcions button { margin:2px 0; padding:10px 14px; background:#e8eff5; color:var(--navy);
+    font-size:.95rem; text-align:left; }
+  .idiomaOpcions button.actiu { background:var(--ambre); color:#3a2700; }
+  #btnInstallaCap { position:absolute; top:10px; left:12px; width:auto; margin:0; padding:7px 14px; border-radius:999px;
+    background:rgba(255,255,255,.16); color:#fff; border:1.5px solid rgba(255,255,255,.55);
+    font-size:.88rem; }
+  .indicadors { margin-left:auto; display:flex; gap:8px; align-items:center; padding-bottom:8px; }
+  .indicador { font-size:.85rem; font-weight:800; padding:6px 12px; border-radius:999px;
+    background:rgba(255,255,255,.16); color:#dbe8f2; white-space:nowrap; }
+  .indicador.alerta { background:var(--ambre); color:#3a2700; }
+  .indicador.be { background:#1d7a4f; color:#fff; }
+  .dosColumnes { display:grid; grid-template-columns:1fr; gap:0 14px; }
+  @media (min-width:760px) { .dosColumnes { grid-template-columns:1fr 1fr; }
+    .dosColumnes .targeta { margin:14px 0; } }
+  .barraEscriu button { padding:10px; font-size:1rem; }
+  .badgeCanvis { display:none; background:#d62828; color:#fff; border-radius:999px;
+    padding:1px 9px; font-size:.8rem; font-weight:800; margin-left:6px; }
+  .botonsPerill { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+  .botonsPerill button { padding:11px 8px; font-size:.95rem; margin:0; }
+  @media (max-width:520px) { .botonsPerill { grid-template-columns:1fr; }
+    .indicadors { margin-left:0; justify-content:center; width:100%; } }
+  #panell-registre .autor { font-size:1.45rem; font-weight:900; color:var(--navy);
+    text-shadow:0 2px 0 rgba(242,168,29,.45); letter-spacing:.5px; margin:4px 0 14px; }
+  #panell-registre .autor b { color:#d98a00; }
+  .barraEscriu progress { height:16px; margin:4px 0 8px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
-  <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
-  <span class="versio" data-t="versio">Versió 0.3.5 · lectura i escriptura</span>
-  <div class="idiomes">
-    <button id="btnCa" type="button">Català</button>
-    <button id="btnEs" type="button">Castellano</button>
+  <div class="idiomaMenu">
+    <button id="btnIdioma" type="button">🌐 <span id="idiomaActual">Català</span> ▾</button>
+    <div class="idiomaOpcions" id="idiomaOpcions">
+      <button id="btnCa" type="button">Català</button>
+      <button id="btnEs" type="button">Castellano</button>
+    </div>
   </div>
+  <div class="capcalera">
+    <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
+    <span class="versio" data-t="versio">v0.4.7</span>
+    <button id="btnInstallaCap" type="button" data-t="installaCurt"></button>
+  </div>
+  <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
 </header>
+<nav class="pestanyes">
+  <button type="button" data-pestanya="home" class="activa">🏠 <span data-t="pestHome"></span></button>
+  <button type="button" data-pestanya="canals">📻 <span data-t="pestCanals"></span><span class="badgeCanvis" id="badgeCanvis"></span></button>
+  <button type="button" data-pestanya="ajustos">⚙️ <span data-t="pestAjustos"></span><span class="badgeCanvis" id="badgeAjustos"></span></button>
+  <button type="button" data-pestanya="registre">📋 <span data-t="pestRegistre"></span></button>
+  <div class="indicadors">
+    <span class="indicador" id="indConnexio">🔴</span>
+    <span class="indicador" id="indCanals">📻</span>
+    <span class="indicador" id="indAjustos">⚙️</span>
+    <span class="indicador" id="indCopia" style="display:none"></span>
+  </div>
+</nav>
 <main>
+<div id="panell-home">
   <section class="targeta">
     <h2 data-t="abans">Abans de començar</h2>
     <ol>
@@ -81,9 +164,7 @@
       <li data-t="pas3"></li>
       <li data-th="pas4"></li>
     </ol>
-    <p class="nota" data-th="notaVersio"></p>
-    <button id="btnInstalla" class="secundari" data-t="installa"></button>
-    <p class="nota" data-t="installaNota"></p>
+    <p class="nota ajuda" style="display:none" data-th="notaVersio"></p>
   </section>
 
   <section class="targeta">
@@ -95,14 +176,35 @@
     <button id="btnLlegeix" class="principal" disabled data-t="llegeix"></button>
     <progress id="progres" value="0" max="100" style="display:none"></progress>
     <p id="progresText" class="nota"></p>
-    <button id="btnCopia" class="secundari" disabled data-t="descarregaCopia"></button>
     <button id="btnDesconnecta" class="perill" disabled data-t="desconnecta"></button>
   </section>
 
-  <section class="targeta" id="seccioCanals" style="display:none">
+<div class="dosColumnes">
+  <section class="targeta">
+    <h2 data-t="descarregaCopia"></h2>
+    <button id="btnCopia" class="secundari" disabled data-t="descarregaCopia"></button>
+  </section>
+  <section class="targeta" id="seccioRestaura">
+    <h2 data-t="restauraTitol"></h2>
+    <p class="nota ajuda" style="display:none" data-t="restauraNota"></p>
+    <input type="file" id="fitxerCopia" accept=".bin,application/octet-stream" style="display:none">
+    <button id="btnTriaCopia" class="secundari" data-t="triaCopia"></button>
+    <p id="restauraText" class="nota"></p>
+    <button id="btnRestaura" class="escriu" disabled data-t="restauraWalkie"></button>
+  </section>
+</div>
+</div>
+<div id="panell-canals" style="display:none">
+  <section class="targeta" id="seccioCanals">
+    <p class="nota" id="canalsBuit" data-t="canalsBuit"></p>
     <h2 data-t="canalsLlegits"></h2>
     <p id="resumCanals" class="nota"></p>
-    <p class="nota" data-t="editaNota"></p>
+    <div class="barraEscriu">
+      <p id="canvisText" class="nota"></p>
+      <button id="btnEscriu" class="escriu" disabled data-t="escriuWalkie"></button>
+      <progress id="progresEscriu" value="0" max="100" style="display:none"></progress>
+    </div>
+    <p class="nota ajuda" style="display:none" data-t="editaNota"></p>
     <div class="taula"><table>
       <thead><tr>
         <th data-t="colNum"></th><th data-t="colNom"></th><th>RX (MHz)</th><th>TX (MHz)</th>
@@ -111,47 +213,52 @@
       <tbody id="cosCanals"></tbody>
     </table></div>
     <button id="btnAfegeix" class="secundari" data-t="afegeixCanal"></button>
-    <button id="btnBuida" class="secundari" data-t="buidaInterrogants"></button>
-    <p id="canvisText" class="nota"></p>
-    <button id="btnEscriu" class="escriu" disabled data-t="escriuWalkie"></button>
-    <p class="nota" data-t="escriuNota"></p>
+    <div class="botonsPerill">
+      <button id="btnBuida" class="secundari" data-t="netejaNoms"></button>
+      <button id="btnEsborraTots" class="perill" data-t="esborraTots"></button>
+    </div>
+    <p class="nota ajuda" style="display:none" data-t="escriuNota"></p>
   </section>
 
-  <section class="targeta" id="seccioAjustos" style="display:none">
+</div>
+<div id="panell-ajustos" style="display:none">
+  <section class="targeta" id="seccioAjustos">
+    <p class="nota" id="ajustosBuit" data-t="canalsBuit"></p>
     <h2 data-t="ajustosTitol"></h2>
-    <p class="nota" data-t="ajustosNota"></p>
+    <p class="nota ajuda" style="display:none" data-t="ajustosNota"></p>
+    <div class="barraEscriu">
+      <p id="canvisText2" class="nota"></p>
+      <button id="btnEscriu2" class="escriu" disabled data-t="escriuWalkie"></button>
+      <progress id="progresEscriu2" value="0" max="100" style="display:none"></progress>
+    </div>
     <div id="llistaAjustos"></div>
   </section>
 
-  <section class="targeta" id="seccioRestaura">
-    <h2 data-t="restauraTitol"></h2>
-    <p class="nota" data-t="restauraNota"></p>
-    <input type="file" id="fitxerCopia" accept=".bin,application/octet-stream" style="display:none">
-    <button id="btnTriaCopia" class="secundari" data-t="triaCopia"></button>
-    <p id="restauraText" class="nota"></p>
-    <button id="btnRestaura" class="escriu" disabled data-t="restauraWalkie"></button>
-  </section>
 
+</div>
+<div id="panell-registre" style="display:none">
   <section class="targeta">
+    <p class="autor" style="color:var(--navy)" data-th="autor"></p>
     <h2 data-t="registreTitol"></h2>
-    <p class="nota" data-t="registreNota"></p>
+    <p class="nota ajuda" style="display:none" data-t="registreNota"></p>
     <textarea id="registre" readonly></textarea>
     <button id="btnCopiaRegistre" class="secundari" data-t="copiaRegistre"></button>
   </section>
+</div>
 </main>
 
 <script>
 "use strict";
 const TEXT = {
 ca: {
-  titol:"Programador Radtel RT-900", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"Versió 0.3.5 · lectura i escriptura", abans:"Abans de començar",
+  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canals", canvisPendents:"{n} canal(s) canviat(s): {llista}", indCanals:"📻 Canals", indAjustos:"⚙️ Ajustos", copiaPendent:"💾 Còpia pendent", copiaFeta:"💾 Còpia feta", connectat:"Connectat", netejaNoms:"🧹 Neteja tots els noms", esborraTots:"🗑️ Esborra totes les memòries", confirmaNeteja:"S'esborraran els noms de tots els canals (les freqüències queden). Continuo?", confirmaEsborraTots:"S'esborraran TOTS els canals del walkie quan escriguis. Continuo?", nomsNetejats:"Noms netejats: {n}. Prem Escriu per guardar-ho al walkie.", totsEsborrats:"Tots els canals marcats per esborrar. Prem Escriu per guardar-ho al walkie.", installaCurt:"📲 Accés directe", pestAjustos:"Ajustos", pestRegistre:"Registre", canalsBuit:"Primer connecta i llegeix el walkie a la pestanya Home.", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
+  versio:"v0.4.7", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
   pas4:"Llegeix primer els canals i descarrega la còpia de seguretat. Després edita i escriu.",
   notaVersio:"En escriure s'envien tots els blocs de canals ocupats, VFO, ajustos i DTMF (aquest walkie esborra la resta si només se n'escriu un); la calibració no es toca. Les dades no surten del teu mòbil.",
-  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta i llegeix el walkie; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta i llegeix el walkie en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"{n} ajust(os) canviat(s): {llista}", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
+  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta i llegeix el walkie; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta i llegeix el walkie en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"Ajustos: {n} canviat(s)", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
   connectatA:"Connectat a {nom}", walkie:"walkie",
   connecta:"🔵 Connecta amb el walkie",
   mostraTots:"No el veig a la llista: mostra tots els dispositius",
@@ -212,18 +319,18 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.3.5, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.4.7, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
-  titol:"Programador Radtel RT-900", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"Versión 0.3.5 · lectura y escritura", abans:"Antes de empezar",
+  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canales", canvisPendents:"{n} canal(es) cambiado(s): {llista}", indCanals:"📻 Canales", indAjustos:"⚙️ Ajustes", copiaPendent:"💾 Copia pendiente", copiaFeta:"💾 Copia hecha", connectat:"Conectado", netejaNoms:"🧹 Limpia todos los nombres", esborraTots:"🗑️ Borra todas las memorias", confirmaNeteja:"Se borrarán los nombres de todos los canales (las frecuencias quedan). ¿Continúo?", confirmaEsborraTots:"Se borrarán TODOS los canales del walkie cuando escribas. ¿Continúo?", nomsNetejats:"Nombres limpiados: {n}. Pulsa Escribir para guardarlo en el walkie.", totsEsborrats:"Todos los canales marcados para borrar. Pulsa Escribir para guardarlo en el walkie.", installaCurt:"📲 Acceso directo", pestAjustos:"Ajustes", pestRegistre:"Registro", canalsBuit:"Primero conecta y lee el walkie en la pestaña Home.", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
+  versio:"v0.4.7", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
   pas4:"Lee primero los canales y descarga la copia de seguridad. Después edita y escribe.",
   notaVersio:"Al escribir se envían todos los bloques de canales ocupados, VFO, ajustes y DTMF (este walkie borra el resto si solo se escribe uno); la calibración no se toca. Los datos no salen de tu móvil.",
-  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta y lee el walkie; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta y lee el walkie en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"{n} ajuste(s) cambiado(s): {llista}", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
+  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta y lee el walkie; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta y lee el walkie en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"Ajustes: {n} cambiado(s)", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
   connectatA:"Conectado a {nom}", walkie:"walkie",
   connecta:"🔵 Conecta con el walkie",
   mostraTots:"No lo veo en la lista: muestra todos los dispositivos",
@@ -284,7 +391,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.3.5, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.4.7, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -307,10 +414,23 @@ const DTCS = [23,25,26,31,32,36,43,47,51,53,54,65,71,72,73,74,114,115,116,122,12
   712,723,731,732,734,743,754,645].sort((a,b)=>a-b);
 let dispositiu = null, caracteristica = null, imatge = null, identText = "", identConeguda = false;
 let rx = [], esperes = [], detallat = false, estatClau = "senseConnectar", estatNom = "";
-let canals = new Map(), copiaDescarregada = false, llegit = false;
+let canals = new Map(), copiaDescarregada = false, llegit = false, copiaPendent = false;
 let ajustosValors = null, ajustosOrig = null;
 let copiaRestaura = null, copiaRestauraNom = "";
 
+function actualitzaIndicadors() {
+  const connectatAra = dispositiu && dispositiu.gatt.connected;
+  const ind = $("indConnexio");
+  ind.textContent = connectatAra ? "🟢 " + t("connectat") : "🔴 " + t(estatClau === "connectatA" ? "desconnectat" : estatClau);
+  ind.className = "indicador" + (connectatAra ? " be" : "");
+  const ic = $("indCopia");
+  if (!llegit && !copiaPendent) { ic.style.display = "none"; }
+  else {
+    ic.style.display = "";
+    ic.textContent = copiaPendent ? t("copiaPendent") : t("copiaFeta");
+    ic.className = "indicador" + (copiaPendent ? " alerta" : " be");
+  }
+}
 function aplicaIdioma(nou) {
   lang = nou;
   localStorage.setItem("rt900-lang", lang);
@@ -318,10 +438,16 @@ function aplicaIdioma(nou) {
   document.title = t("titol");
   document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
   document.querySelectorAll("[data-th]").forEach(el => el.innerHTML = t(el.dataset.th));
+  document.querySelectorAll(".ajuda").forEach(el => {
+    const sec = el.closest("section"); if (sec) sec.title = el.textContent;
+  });
+  $("btnInstallaCap").title = t("installaNota");
   $("btnCa").classList.toggle("actiu", lang === "ca");
   $("btnEs").classList.toggle("actiu", lang === "es");
   $("estat").textContent = estatClau === "connectatA"
     ? t("connectatA", { nom: estatNom || t("walkie") }) : t(estatClau);
+  $("idiomaActual").textContent = lang === "ca" ? "Català" : "Castellano";
+  actualitzaIndicadors();
   if (imatge) { mostraCanals(true); mostraAjustos(); }
 }
 
@@ -388,6 +514,37 @@ function xifra(dades) {
   });
 }
 
+
+async function connectaGatt() {
+  const servidor = await dispositiu.gatt.connect();
+  return servidor.getPrimaryService(SERVEI);
+}
+// El walkie es desconnecta després d'escriure; reconnectem sols quan cal llegir/escriure.
+// Només la primera tria del dispositiu necessita el botó de connectar (ho exigeix Chrome).
+async function asseguraConnexio() {
+  if (dispositiu && dispositiu.gatt.connected && caracteristica) return;
+  if (!dispositiu) throw new Error(t("calConnectarPrimer"));
+  registra(t("reconnectant"));
+  let ultimError = null;
+  for (let i = 1; i <= 4; i++) {
+    try {
+      const servei = await connectaGatt();
+      caracteristica = await servei.getCharacteristic(CARACTERISTICA);
+      await caracteristica.startNotifications();
+      caracteristica.addEventListener("characteristicvaluechanged", ev => {
+        const v = new Uint8Array(ev.target.value.buffer);
+        if (detallat) registra(t("notificacio", { hex: hex(v) }));
+        rx.push(...v); desperta();
+      });
+      estatClau = "connectatA"; estatNom = dispositiu.name || "";
+      aplicaIdioma(lang);
+      $("btnLlegeix").disabled = false; $("btnDesconnecta").disabled = false;
+      return;
+    } catch (e) { ultimError = e; await espera(900); }
+  }
+  throw ultimError || new Error(t("noRespon"));
+}
+
 async function connecta(mostraTots) {
   netejaError();
   if (!navigator.bluetooth) { mostraError(t("noBluetooth")); return; }
@@ -400,12 +557,11 @@ async function connecta(mostraTots) {
     registra(t("triat", { nom: dispositiu.name || t("senseNom") }));
     dispositiu.addEventListener("gattserverdisconnected", () => {
       estatClau = "desconnectat"; aplicaIdioma(lang);
-      $("btnLlegeix").disabled = true; $("btnDesconnecta").disabled = true;
+      $("btnLlegeix").disabled = false; $("btnDesconnecta").disabled = true;
       actualitzaEscriptura();
       registra(t("connexioTancada"));
     });
-    const servidor = await dispositiu.gatt.connect();
-    const servei = await servidor.getPrimaryService(SERVEI);
+    const servei = await connectaGatt();
     caracteristica = await servei.getCharacteristic(CARACTERISTICA);
     const p = caracteristica.properties;
     registra(t("caracteristica", { w: !!p.write, wn: !!p.writeWithoutResponse, n: !!p.notify }));
@@ -596,7 +752,7 @@ function canalsCanviats() {
 function actualitzaEscriptura() {
   const canvis = canalsCanviats();
   const ajCanvis = ajustosCanviats();
-  const connectat = dispositiu && dispositiu.gatt.connected;
+  const connectat = !!dispositiu; // si està desconnectat, reconnecta sol en escriure
   const parts = [];
   if (canvis.length) parts.push(t("canvisPendents", { n: canvis.length, llista: canvis.join(", ") }));
   if (ajCanvis.length) parts.push(t("ajustosCanviats", { n: ajCanvis.length,
@@ -604,6 +760,22 @@ function actualitzaEscriptura() {
   $("canvisText").textContent = !parts.length ? t("senseCanvis")
     : parts.join(" · ");
   $("btnEscriu").disabled = !((canvis.length || ajCanvis.length) && connectat && llegit && identConeguda);
+  $("btnEscriu2").disabled = $("btnEscriu").disabled;
+  $("canvisText2").textContent = $("canvisText").textContent;
+  const totalCanvis = canvis.length + ajCanvis.length;
+  const badge = $("badgeCanvis");
+  badge.style.display = totalCanvis ? "inline-block" : "none";
+  badge.textContent = totalCanvis ? "● " + totalCanvis : "";
+  const ic = $("indCanals"), ia = $("indAjustos");
+  ic.textContent = t("indCanals") + (canvis.length ? " (" + canvis.length + ")" : "");
+  ic.className = "indicador" + (canvis.length ? " alerta" : "");
+  ia.textContent = t("indAjustos") + (ajCanvis.length ? " (" + ajCanvis.length + ")" : "");
+  ia.className = "indicador" + (ajCanvis.length ? " alerta" : "");
+  const ba = $("badgeAjustos");
+  ba.style.display = ajCanvis.length ? "inline-block" : "none";
+  ba.textContent = ajCanvis.length ? "● " + ajCanvis.length : "";
+  badge.textContent = canvis.length ? "● " + canvis.length : "";
+  badge.style.display = canvis.length ? "inline-block" : "none";
   actualitzaRestaura();
   document.querySelectorAll("#cosCanals tr").forEach(tr => {
     tr.classList.toggle("canviat", canvis.includes(Number(tr.dataset.num)));
@@ -663,7 +835,7 @@ function mostraCanals(nomesTaula) {
   }
   const ocupats = nums.filter(n => !canals.get(n).esborrat).length;
   $("resumCanals").textContent = ocupats ? t("resumCanals", { n: ocupats }) : t("capCanal");
-  $("seccioCanals").style.display = "block";
+  $("canalsBuit").style.display = "none";
   if (!nomesTaula) registra(t("canalsTrobats", { n: ocupats }));
   actualitzaEscriptura();
 }
@@ -744,7 +916,7 @@ function mostraAjustos() {
     sel.onchange = () => { ajustosValors[a.id] = Number(sel.value); mostraAjustos(); actualitzaEscriptura(); };
     caixa.appendChild(div);
   }
-  $("seccioAjustos").style.display = "block";
+  $("ajustosBuit").style.display = "none";
 }
 
 
@@ -773,7 +945,7 @@ function canalsOcupats(img) {
 }
 function actualitzaRestaura() {
   const btn = $("btnRestaura"); if (!btn) return;
-  const connectat = dispositiu && dispositiu.gatt.connected;
+  const connectat = !!dispositiu; // si està desconnectat, reconnecta sol en escriure
   const blocs = blocsDiferents(copiaRestaura);
   btn.disabled = !(copiaRestaura && blocs.length && connectat && llegit && identConeguda);
   if (copiaRestaura)
@@ -794,6 +966,7 @@ async function restauraWalkie() {
   let enMode = false, wakeLock = null;
   try {
     if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen").catch(() => null);
+    await asseguraConnexio();
     await entraModeProgramacio();
     enMode = true;
     if (!identConeguda) throw new Error(t("identNoConegudaEscriure"));
@@ -805,7 +978,7 @@ async function restauraWalkie() {
       $("progresText").textContent = t("escrivint", { pct });
     }
     for (const a of blocs) imatge.set(copiaRestaura.slice(a, a + 0x40), a);
-    llegit = true; copiaDescarregada = true; // imatge coneguda: només cal reconnectar
+    llegit = true; copiaDescarregada = true; copiaPendent = true; actualitzaIndicadors(); // imatge coneguda
     decodificaCanals(imatge);
     ajustosValors = null; ajustosOrig = null;
     mostraCanals(true);
@@ -818,7 +991,7 @@ async function restauraWalkie() {
     detallat = false;
     if (enMode) await surtModeProgramacio();
     if (wakeLock) wakeLock.release().catch(() => {});
-    if (dispositiu && dispositiu.gatt.connected) $("btnLlegeix").disabled = false;
+    if (dispositiu) $("btnLlegeix").disabled = false;
     actualitzaEscriptura();
   }
 }
@@ -829,6 +1002,7 @@ async function llegeixWalkie() {
   let enMode = false, wakeLock = null;
   try {
     if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen").catch(() => null);
+    await asseguraConnexio();
     await entraModeProgramacio();
     enMode = true;
     registra(t("modePreparat"));
@@ -849,19 +1023,20 @@ async function llegeixWalkie() {
     }
     $("progresText").textContent = t("lecturaCompleta");
     registra(t("copiaPreparada"));
-    llegit = true; copiaDescarregada = false;
+    llegit = true; copiaDescarregada = false; copiaPendent = false; actualitzaIndicadors();
     $("btnCopia").disabled = false;
     decodificaCanals(imatge);
     ajustosValors = null; ajustosOrig = null;
     mostraCanals();
     mostraAjustos();
+    mostraPestanya("canals");
   } catch (e) {
     mostraError(e.message || String(e));
   } finally {
     detallat = false;
     if (enMode) await surtModeProgramacio();
     if (wakeLock) wakeLock.release().catch(() => {});
-    if (dispositiu && dispositiu.gatt.connected) $("btnLlegeix").disabled = false;
+    if (dispositiu) $("btnLlegeix").disabled = false;
     actualitzaEscriptura();
   }
 }
@@ -909,23 +1084,27 @@ async function escriuWalkie() {
     if (navigator.wakeLock) wakeLock = await navigator.wakeLock.request("screen").catch(() => null);
     const nova = codificaImatge();
     const blocs = blocsSegurs(nova, imatge);
+    await asseguraConnexio();
     await entraModeProgramacio();
     enMode = true;
     if (!identConeguda) throw new Error(t("identNoConegudaEscriure"));
     $("progres").style.display = "block";
+    for (const id of ["progresEscriu","progresEscriu2"]) { $(id).style.display = "block"; $(id).value = 0; }
     for (let i = 0; i < blocs.length; i++) {
       await escriuBloc(blocs[i], nova.slice(blocs[i], blocs[i] + 0x40));
       const pct = Math.round((i + 1) * 100 / blocs.length);
       $("progres").value = pct;
+      $("progresEscriu").value = pct; $("progresEscriu2").value = pct;
       $("progresText").textContent = t("escrivint", { pct });
     }
     imatge = nova;
-    llegit = true; copiaDescarregada = true; // imatge coneguda: només cal reconnectar
+    llegit = true; copiaDescarregada = true; copiaPendent = true; actualitzaIndicadors(); // imatge coneguda
     decodificaCanals(imatge);
     ajustosValors = null; ajustosOrig = null;
     mostraCanals(true);
     mostraAjustos();
     $("progresText").textContent = t("escripturaCompleta");
+    for (const id of ["progresEscriu","progresEscriu2"]) $(id).style.display = "none";
     registra(t("blocsEscrits", { n: blocs.length }));
   } catch (e) {
     mostraError(e.message || String(e));
@@ -933,17 +1112,34 @@ async function escriuWalkie() {
     detallat = false;
     if (enMode) await surtModeProgramacio();
     if (wakeLock) wakeLock.release().catch(() => {});
-    if (dispositiu && dispositiu.gatt.connected) $("btnLlegeix").disabled = false;
+    if (dispositiu) $("btnLlegeix").disabled = false;
     actualitzaEscriptura();
   }
 }
 
-$("btnCa").onclick = () => aplicaIdioma("ca");
-$("btnEs").onclick = () => aplicaIdioma("es");
+function mostraPestanya(nom) {
+  for (const n of ["home","canals","ajustos","registre"])
+    $("panell-" + n).style.display = n === nom ? "block" : "none";
+  document.querySelectorAll("nav.pestanyes button").forEach(b =>
+    b.classList.toggle("activa", b.dataset.pestanya === nom));
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("nav.pestanyes button").forEach(b =>
+  b.onclick = () => mostraPestanya(b.dataset.pestanya));
+$("btnIdioma").onclick = () => {
+  const o = $("idiomaOpcions");
+  o.style.display = o.style.display === "block" ? "none" : "block";
+};
+document.addEventListener("click", ev => {
+  if (!ev.target.closest(".idiomaMenu")) $("idiomaOpcions").style.display = "none";
+});
+$("btnCa").onclick = () => { aplicaIdioma("ca"); $("idiomaOpcions").style.display = "none"; };
+$("btnEs").onclick = () => { aplicaIdioma("es"); $("idiomaOpcions").style.display = "none"; };
 $("btnConnecta").onclick = () => connecta(false);
 $("btnTots").onclick = () => connecta(true);
 $("btnLlegeix").onclick = llegeixWalkie;
 $("btnEscriu").onclick = escriuWalkie;
+$("btnEscriu2").onclick = escriuWalkie;
 $("btnTriaCopia").onclick = () => $("fitxerCopia").click();
 $("fitxerCopia").onchange = async ev => {
   const f = ev.target.files[0]; if (!f) return;
@@ -973,12 +1169,16 @@ $("btnAfegeix").onclick = () => {
   mostraError(t("senseEspai"));
 };
 $("btnBuida").onclick = () => {
+  if (!confirm(t("confirmaNeteja"))) return;
   let n = 0;
-  for (const c of canals.values()) {
-    const net = c.nom.replace(/\?+$/, "").trim();
-    if (net !== c.nom) { c.nom = net; n++; }
-  }
-  registra(t("nomsBuidats", { n }));
+  for (const c of canals.values()) if (c.nom) { c.nom = ""; n++; }
+  registra(t("nomsNetejats", { n }));
+  mostraCanals(true);
+};
+$("btnEsborraTots").onclick = () => {
+  if (!confirm(t("confirmaEsborraTots"))) return;
+  for (const c of canals.values()) c.esborrat = true;
+  registra(t("totsEsborrats"));
   mostraCanals(true);
 };
 $("btnDesconnecta").onclick = () => { if (dispositiu) dispositiu.gatt.disconnect(); };
@@ -989,7 +1189,7 @@ $("btnCopia").onclick = () => {
   a.href = URL.createObjectURL(new Blob([imatge], { type: "application/octet-stream" }));
   a.download = `RT900-copia-${data}.bin`;
   a.click();
-  copiaDescarregada = true;
+  copiaDescarregada = true; copiaPendent = false; actualitzaIndicadors();
   registra(t("copiaDescarregada", { nom: a.download, ident: identText }));
   actualitzaEscriptura();
 };
@@ -1002,7 +1202,7 @@ let installPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; });
 window.addEventListener("appinstalled", () => { installPrompt = null; registra(t("installat")); });
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
-$("btnInstalla").onclick = async () => {
+$("btnInstallaCap").onclick = async () => {
   if (window.matchMedia("(display-mode: standalone)").matches) { alert(t("jaInstallat")); return; }
   if (installPrompt) {
     installPrompt.prompt();
@@ -1013,6 +1213,7 @@ $("btnInstalla").onclick = async () => {
   }
 };
 aplicaIdioma(lang);
+actualitzaEscriptura();
 registra(t("paginaCarregada"));
 if (!navigator.bluetooth) registra(t("avisNoBluetooth"));
 </script>

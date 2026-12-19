@@ -1,6 +1,8 @@
 # Programador Radtel RT-900
 
-Pàgina web per programar els canals d'un walkie **Radtel RT-900 BT** per Bluetooth,
+Autor · QRZ: **EA3GNF** · QRA: **Joan**
+
+Pàgina web per programar els canals i els ajustos dels menús d'un walkie **Radtel RT-900 BT** per Bluetooth,
 directament des de Chrome (Android o ordinador), sense instal·lar res i sense cable.
 
 Interfície en **català i castellà** (selector a la part superior; l'elecció es guarda
@@ -14,18 +16,27 @@ al navegador).
 - Mostra els canals en una taula editable: nom (12 caràcters), freqüència RX,
   freqüència TX (buida = només recepció), to TX (CTCSS; els DCS existents es
   conserven), potència i amplada de banda. Permet afegir i esborrar canals.
-- **Escriu només els blocs dels canals canviats**; els ajustos i la calibració
-  no es toquen. Els registres sense canvis queden byte a byte com estaven.
+- Mostra també els **ajustos dels menús** (squelch, VOX, llum de pantalla, bip,
+  tecles laterals, reducció de soroll…) en una pestanya editable. L'interruptor
+  de Bluetooth no hi és, perquè apagar-lo tallaria la connexió.
+- **Restaura una còpia `.bin`** anterior si cal recuperar els canals o ajustos.
+- Organitzat en pestanyes (Home, Canals, Ajustos, Registre), amb indicadors
+  sempre visibles de connexió, canvis pendents per escriure i còpia pendent.
+- En escriure envia **tots els blocs de canals ocupats** més VFO, ajustos i
+  DTMF: aquest firmware esborra els canals dels blocs que no rep. La
+  calibració no es toca i els registres sense canvis queden byte a byte.
 
 ## Seguretat
 
-- Per escriure cal haver **llegit el walkie i descarregat la còpia de seguretat**
-  en la mateixa sessió.
+- Per escriure cal haver **llegit el walkie** en la mateixa sessió. La còpia de
+  seguretat és opcional (recomanable de tant en tant) i un indicador avisa
+  quan l'estat escrit encara no està descarregat.
 - Si la identificació del walkie no és una de les conegudes, la pàgina es queda
   **només en lectura** i no escriu res.
-- Abans d'escriure demana confirmació amb la llista de canals que canviaran.
+- Abans d'escriure demana confirmació amb la llista de canals i ajustos que canviaran.
 - Després d'escriure, el walkie es desconnecta del Bluetooth: és normal.
-  Torna a connectar i llegeix els canals per verificar el resultat.
+  La pàgina reconnecta sola quan cal llegir o escriure; només la primera
+  tria del dispositiu necessita el botó de connectar.
 - Les dades no surten del teu dispositiu: la pàgina no envia res a cap servidor.
 
 ## Compatibilitat
@@ -59,15 +70,22 @@ amb el botó «📲 Crea un accés directe» de la mateixa pàgina.
 
 # Programador Radtel RT-900 (castellano)
 
-Página web para programar los canales de un walkie **Radtel RT-900 BT** por
+Página web para programar los canales y los ajustes de los menús de un walkie **Radtel RT-900 BT** por
 Bluetooth, directamente desde Chrome (Android u ordenador), sin instalar nada
 y sin cable. Interfaz en catalán y castellano.
 
 Lee todos los canales, descarga una copia de seguridad `.bin` completa y permite
 editar nombre, RX, TX, tono TX, potencia y ancho de banda, añadiendo o borrando
-canales. Solo escribe los bloques de los canales cambiados; no toca ajustes ni
-calibración. Para escribir exige haber leído el walkie y descargado la copia en
-la misma sesión, y si la identificación no es conocida se queda en solo lectura.
+canales, y también los ajustes de los menús (squelch, VOX, luz de pantalla,
+pitido, teclas laterales, reducción de ruido…; el interruptor de Bluetooth no
+está, porque apagarlo cortaría la conexión). También restaura copias `.bin`
+anteriores. Está organizado en pestañas (Home, Canales, Ajustes, Registro)
+con indicadores de conexión, cambios pendientes y copia pendiente. Al escribir
+envía todos los bloques de canales ocupados más VFO, ajustes y DTMF (este
+firmware borra los canales de los bloques que no recibe); no toca la
+calibración. Para escribir exige haber leído el walkie en la misma sesión; la
+copia es opcional. Si la identificación no es conocida se queda en solo
+lectura, y reconecta solo tras la primera elección del dispositivo.
 
 Probada con la variante Bluetooth de 999 canales (firmware tipo V1.20P), la misma
 que documenta el controlador de CHIRP en el que se basa el protocolo. El Bluetooth
