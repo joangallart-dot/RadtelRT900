@@ -154,7 +154,7 @@
   </div>
   <div class="capcalera">
     <h1>📻 <span data-t="titol">Programador Radtel RT-900</span></h1>
-    <span class="versio" data-t="versio">v0.4.15</span>
+    <span class="versio" data-t="versio">v0.4.17</span>
     <button id="btnInstallaCap" type="button" data-t="installaCurt"></button>
   </div>
   <p data-t="subtitol">Per Bluetooth, des del mòbil. Sense cable.</p>
@@ -226,6 +226,7 @@
     </div>
     <p id="bizumText" class="nota" style="display:none;margin:12px 0 0;font-size:1.15rem;font-weight:800;color:var(--ambre2)"></p>
   </section>
+</div>
 <div id="panell-canals" style="display:none">
   <section class="targeta" id="seccioCanals">
     <p class="nota" id="canalsBuit" data-t="canalsBuit"></p>
@@ -288,14 +289,14 @@
 "use strict";
 const TEXT = {
 ca: {
-  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canals", canvisPendents:"{n} canal(s) canviat(s): {llista}", indCanals:"📻 Canals", indAjustos:"⚙️ Ajustos", copiaPendent:"💾 Còpia pendent", copiaFeta:"💾 Còpia feta", connectat:"Connectat", donatiuText:"☕ Si t'ha servit, convida'm a un cafè. El programa és gratuït i obert per a tothom.", donatiuPaypal:"Donar per PayPal", donatiuBizum:"Donar per Bizum", bizumCopiat:"Número de Bizum copiat: {n}", bizumText:"Bizum: {n} · Import: {i} € · Concepte: RT-900", importaCsv:"📥 Importar CSV", exportaCsv:"📤 Exportar CSV", confirmaImporta:"Es carregaran {n} canal(s) del fitxer a la taula (els altres canals queden com estan). Revisa les files en groc i prem Escriu per guardar-ho al walkie. Continuo?", importats:"CSV importat: {n} canal(s) a la taula. Revisa i prem Escriu.", exportats:"CSV exportat: {n} canal(s).", csvInvalid:"Aquest fitxer no sembla un CSV de canals vàlid.", netejaNoms:"🧹 Neteja tots els noms", esborraTots:"🗑️ Esborra totes les memòries", confirmaNeteja:"S'esborraran els noms de tots els canals (les freqüències queden). Continuo?", confirmaEsborraTots:"S'esborraran TOTS els canals del walkie quan escriguis. Continuo?", nomsNetejats:"Noms netejats: {n}. Prem Escriu per guardar-ho al walkie.", totsEsborrats:"Tots els canals marcats per esborrar. Prem Escriu per guardar-ho al walkie.", installaCurt:"📲 Accés directe", pestAjustos:"Ajustos", pestRegistre:"Registre", canalsBuit:"Primer connecta i llegeix el walkie a la pestanya Home.", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
-  versio:"v0.4.15", abans:"Abans de començar",
+  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canals", canvisPendents:"{n} canal(s) canviat(s): {llista}", indCanals:"📻 Canals", indAjustos:"⚙️ Ajustos", copiaPendent:"💾 Còpia pendent", copiaFeta:"💾 Còpia feta", connectat:"Connectat", donatiuText:"☕ Si t'ha servit, convida'm a un cafè. El programa és gratuït i obert per a tothom.", donatiuPaypal:"Donar per PayPal", donatiuBizum:"Donar per Bizum", bizumCopiat:"Número de Bizum copiat: {n}", bizumText:"Bizum: {n} · Import: {i} € · Concepte: RT-900", importaCsv:"📥 Importar CSV", exportaCsv:"📤 Exportar CSV", confirmaImporta:"Es carregaran {n} canal(s) del fitxer a la taula (els altres canals queden com estan). Revisa les files en groc i prem Escriu per guardar-ho al walkie. Continuo?", importats:"CSV importat: {n} canal(s) a la taula. Revisa i prem Escriu.", exportats:"CSV exportat: {n} canal(s).", csvInvalid:"Aquest fitxer no sembla un CSV de canals vàlid.", csvGran:"El fitxer CSV és massa gran (màxim 2 MB).", csvSaltats:"Files saltades per valors fora de rang: {n}.", netejaNoms:"🧹 Neteja tots els noms", esborraTots:"🗑️ Esborra totes les memòries", confirmaNeteja:"S'esborraran els noms de tots els canals (les freqüències queden). Continuo?", confirmaEsborraTots:"S'esborraran TOTS els canals del walkie quan escriguis. Continuo?", nomsNetejats:"Noms netejats: {n}. Prem Escriu per guardar-ho al walkie.", totsEsborrats:"Tots els canals marcats per esborrar. Prem Escriu per guardar-ho al walkie.", installaCurt:"📲 Accés directe", pestAjustos:"Ajustos", pestRegistre:"Registre", canalsBuit:"Primer connecta i llegeix el walkie a la pestanya Home.", subtitol:"Per Bluetooth, des del mòbil. Sense cable.",
+  versio:"v0.4.17", abans:"Abans de començar",
   pas1:"Encén el walkie i activa el Bluetooth al <b>menú 47</b>.",
   pas2:"Tanca l'app oficial de Radtel, si la tens oberta: només hi pot haver una connexió.",
   pas3:"Deixa el walkie a prop del mòbil, en un canal sense activitat.",
   pas4:"Llegeix primer els canals i descarrega la còpia de seguretat. Després edita i escriu.",
   notaVersio:"En escriure s'envien tots els blocs de canals ocupats, VFO, ajustos i DTMF (aquest walkie esborra la resta si només se n'escriu un); la calibració no es toca. Les dades no surten del teu mòbil.",
-  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta i llegeix el walkie; després tria el fitxer antic. Només s'escriuen els blocs que difereixen; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta i llegeix el walkie en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa resta de la memòria no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"Ajustos: {n} canviat(s)", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
+  installa:"📲 Crea un accés directe a l'escriptori", installaNota:"El botó posa la icona «RT-900» a la pantalla d'inici d'aquest equip. S'obre directament, sense codis.", installaManual:"Si Chrome no ofereix la instal·lació automàtica: menú ⋮ de Chrome → «Afegeix a la pantalla d'inici» o «Instal·la l'aplicació».", installat:"✅ Accés directe creat a l'escriptori.", jaInstallat:"Ja l'estàs fent servir des de l'accés directe. 👍", restauraTitol:"♻️ Restaurar una còpia de seguretat", restauraNota:"Si s'han esborrat canals o ajustos, torna'ls a posar des d'un fitxer .bin descarregat abans amb aquest programa. Primer connecta i llegeix el walkie; després tria el fitxer antic. S'escriu el conjunt complet segur de blocs; la calibració no es toca.", triaCopia:"📂 Tria el fitxer .bin de la còpia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Còpia triada: {nom} · {n} canal(s) ocupat(s) · {blocs} bloc(s) diferent(s) del walkie actual.", copiaInvalida:"Aquest fitxer no sembla una còpia del RT-900 (mida {n} bytes, n'esperava 62032). No s'ha escrit res.", restauraCalLlegir:"Primer connecta i llegeix el walkie en aquesta sessió.", confirmaRestaura:"Es restauraran {blocs} bloc(s) des de {nom} ({n} canal(s) ocupat(s)).\nLa calibració no es toca. Continuo?", restauracioCompleta:"Restauració completa. Torna a connectar i llegeix per comprovar-ho.", ajustosTitol:"⚙️ Ajustos dels menús", ajustosNota:"Els ajustos del walkie, tal com estan ara. Canvia només el que vulguis: s'escriuran amb el mateix botó vermell dels canals. L'interruptor de Bluetooth no hi és, perquè apagar-lo tallaria aquesta connexió.", ajustosCanviats:"Ajustos: {n} canviat(s)", confirmaAjustos:"Ajustos: {llista}.", valorActual:"Valor actual ({n})", connexio:"Connexió", senseConnectar:"Sense connectar", desconnectat:"Desconnectat",
   connectatA:"Connectat a {nom}", walkie:"walkie",
   connecta:"🔵 Connecta amb el walkie",
   mostraTots:"No el veig a la llista: mostra tots els dispositius",
@@ -356,18 +357,18 @@ ca: {
   ampleEstret:"Estret", ampleAmple:"Ample", senseTo:"Sense to",
   copiaDescarregada:"Còpia descarregada: {nom} (identificació {ident})",
   registreCopiat:"Registre copiat.",
-  paginaCarregada:"Pàgina carregada. Versió 0.4.15, lectura i escriptura.",
+  paginaCarregada:"Pàgina carregada. Versió 0.4.17, lectura i escriptura.",
   avisNoBluetooth:"Avís: aquest navegador no mostra Web Bluetooth (cal Chrome a Android i https)."
 },
 es: {
-  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canales", canvisPendents:"{n} canal(es) cambiado(s): {llista}", indCanals:"📻 Canales", indAjustos:"⚙️ Ajustes", copiaPendent:"💾 Copia pendiente", copiaFeta:"💾 Copia hecha", connectat:"Conectado", donatiuText:"☕ Si te ha servido, invítame a un café. El programa es gratuito y abierto para todos.", donatiuPaypal:"Donar por PayPal", donatiuBizum:"Donar por Bizum", bizumCopiat:"Número de Bizum copiado: {n}", bizumText:"Bizum: {n} · Importe: {i} € · Concepto: RT-900", importaCsv:"📥 Importar CSV", exportaCsv:"📤 Exportar CSV", confirmaImporta:"Se cargarán {n} canal(es) del archivo en la tabla (los demás canales quedan como están). Revisa las filas en amarillo y pulsa Escribir para guardarlo en el walkie. ¿Continúo?", importats:"CSV importado: {n} canal(es) en la tabla. Revisa y pulsa Escribir.", exportats:"CSV exportado: {n} canal(es).", csvInvalid:"Este archivo no parece un CSV de canales válido.", netejaNoms:"🧹 Limpia todos los nombres", esborraTots:"🗑️ Borra todas las memorias", confirmaNeteja:"Se borrarán los nombres de todos los canales (las frecuencias quedan). ¿Continúo?", confirmaEsborraTots:"Se borrarán TODOS los canales del walkie cuando escribas. ¿Continúo?", nomsNetejats:"Nombres limpiados: {n}. Pulsa Escribir para guardarlo en el walkie.", totsEsborrats:"Todos los canales marcados para borrar. Pulsa Escribir para guardarlo en el walkie.", installaCurt:"📲 Acceso directo", pestAjustos:"Ajustes", pestRegistre:"Registro", canalsBuit:"Primero conecta y lee el walkie en la pestaña Home.", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
-  versio:"v0.4.15", abans:"Antes de empezar",
+  titol:"Programador Radtel RT-900", autor:"Autor · QRZ: <b>EA3GNF</b> · QRA: <b>Joan</b>", pestHome:"Home", pestCanals:"Canales", canvisPendents:"{n} canal(es) cambiado(s): {llista}", indCanals:"📻 Canales", indAjustos:"⚙️ Ajustes", copiaPendent:"💾 Copia pendiente", copiaFeta:"💾 Copia hecha", connectat:"Conectado", donatiuText:"☕ Si te ha servido, invítame a un café. El programa es gratuito y abierto para todos.", donatiuPaypal:"Donar por PayPal", donatiuBizum:"Donar por Bizum", bizumCopiat:"Número de Bizum copiado: {n}", bizumText:"Bizum: {n} · Importe: {i} € · Concepto: RT-900", importaCsv:"📥 Importar CSV", exportaCsv:"📤 Exportar CSV", confirmaImporta:"Se cargarán {n} canal(es) del archivo en la tabla (los demás canales quedan como están). Revisa las filas en amarillo y pulsa Escribir para guardarlo en el walkie. ¿Continúo?", importats:"CSV importado: {n} canal(es) en la tabla. Revisa y pulsa Escribir.", exportats:"CSV exportado: {n} canal(es).", csvInvalid:"Este archivo no parece un CSV de canales válido.", csvGran:"El archivo CSV es demasiado grande (máximo 2 MB).", csvSaltats:"Filas saltadas por valores fuera de rango: {n}.", netejaNoms:"🧹 Limpia todos los nombres", esborraTots:"🗑️ Borra todas las memorias", confirmaNeteja:"Se borrarán los nombres de todos los canales (las frecuencias quedan). ¿Continúo?", confirmaEsborraTots:"Se borrarán TODOS los canales del walkie cuando escribas. ¿Continúo?", nomsNetejats:"Nombres limpiados: {n}. Pulsa Escribir para guardarlo en el walkie.", totsEsborrats:"Todos los canales marcados para borrar. Pulsa Escribir para guardarlo en el walkie.", installaCurt:"📲 Acceso directo", pestAjustos:"Ajustes", pestRegistre:"Registro", canalsBuit:"Primero conecta y lee el walkie en la pestaña Home.", subtitol:"Por Bluetooth, desde el móvil. Sin cable.",
+  versio:"v0.4.17", abans:"Antes de empezar",
   pas1:"Enciende el walkie y activa el Bluetooth en el <b>menú 47</b>.",
   pas2:"Cierra la app oficial de Radtel, si la tienes abierta: solo puede haber una conexión.",
   pas3:"Deja el walkie cerca del móvil, en un canal sin actividad.",
   pas4:"Lee primero los canales y descarga la copia de seguridad. Después edita y escribe.",
   notaVersio:"Al escribir se envían todos los bloques de canales ocupados, VFO, ajustes y DTMF (este walkie borra el resto si solo se escribe uno); la calibración no se toca. Los datos no salen de tu móvil.",
-  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta y lee el walkie; después elige el archivo antiguo. Solo se escriben los bloques que difieren; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta y lee el walkie en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"Ajustes: {n} cambiado(s)", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
+  installa:"📲 Crea un acceso directo en el escritorio", installaNota:"El botón pone el icono «RT-900» en la pantalla de inicio de este equipo. Se abre directamente, sin códigos.", installaManual:"Si Chrome no ofrece la instalación automática: menú ⋮ de Chrome → «Añadir a pantalla de inicio» o «Instalar aplicación».", installat:"✅ Acceso directo creado en el escritorio.", jaInstallat:"Ya lo estás usando desde el acceso directo. 👍", restauraTitol:"♻️ Restaurar una copia de seguridad", restauraNota:"Si se han borrado canales o ajustes, vuelve a ponerlos desde un archivo .bin descargado antes con este programa. Primero conecta y lee el walkie; después elige el archivo antiguo. Se escribe el conjunto completo seguro de bloques; la calibración no se toca.", triaCopia:"📂 Elige el archivo .bin de la copia", restauraWalkie:"♻️ Restaurar al walkie", copiaTriada:"Copia elegida: {nom} · {n} canal(es) ocupado(s) · {blocs} bloque(s) diferente(s) del walkie actual.", copiaInvalida:"Este archivo no parece una copia del RT-900 (tamaño {n} bytes, esperaba 62032). No se ha escrito nada.", restauraCalLlegir:"Primero conecta y lee el walkie en esta sesión.", confirmaRestaura:"Se restaurarán {blocs} bloque(s) desde {nom} ({n} canal(es) ocupado(s)).\nEl resto de la memoria no se toca. ¿Continúo?", restauracioCompleta:"Restauración completa. Vuelve a conectar y lee para comprobarlo.", ajustosTitol:"⚙️ Ajustes de los menús", ajustosNota:"Los ajustes del walkie, tal como están ahora. Cambia solo lo que quieras: se escribirán con el mismo botón rojo de los canales. El interruptor de Bluetooth no está, porque apagarlo cortaría esta conexión.", ajustosCanviats:"Ajustes: {n} cambiado(s)", confirmaAjustos:"Ajustes: {llista}.", valorActual:"Valor actual ({n})", connexio:"Conexión", senseConnectar:"Sin conectar", desconnectat:"Desconectado",
   connectatA:"Conectado a {nom}", walkie:"walkie",
   connecta:"🔵 Conecta con el walkie",
   mostraTots:"No lo veo en la lista: muestra todos los dispositivos",
@@ -428,7 +429,7 @@ es: {
   ampleEstret:"Estrecho", ampleAmple:"Ancho", senseTo:"Sin tono",
   copiaDescarregada:"Copia descargada: {nom} (identificación {ident})",
   registreCopiat:"Registro copiado.",
-  paginaCarregada:"Página cargada. Versión 0.4.15, lectura y escritura.",
+  paginaCarregada:"Página cargada. Versión 0.4.17, lectura y escritura.",
   avisNoBluetooth:"Aviso: este navegador no muestra Web Bluetooth (hace falta Chrome en Android y https)."
 }};
 let lang = localStorage.getItem("rt900-lang") || "ca";
@@ -1212,11 +1213,12 @@ $("btnImportaCsv").onclick = () => $("fitxerCsv").click();
 $("fitxerCsv").onchange = async ev => {
   const fitxer = ev.target.files[0]; ev.target.value = "";
   if (!fitxer) return;
+  if (fitxer.size > 2 * 1024 * 1024) { mostraError(t("csvGran")); return; }
   try {
     const text = await fitxer.text();
     const linies = text.split(/\r?\n/).filter(l => l.trim());
     const sep = linies[0].includes(";") ? ";" : ",";
-    const files = [];
+    const files = []; let saltats = 0;
     for (const linia of linies) {
       const c = linia.split(sep).map(x => x.trim().replace(/^"|"$/g, ""));
       const num = parseInt(c[0], 10);
@@ -1224,6 +1226,9 @@ $("fitxerCsv").onchange = async ev => {
       if (!num || num < 1 || num > 999 || !rx) continue;
       const tx = c[3] ? parseFloat(String(c[3]).replace(",", ".")) : null;
       const to = c[4] ? Math.round(parseFloat(String(c[4]).replace(",", ".")) * 10) : 0;
+      const freqOk = f => f >= 18 && f <= 1000;
+      const toOk = !to || CTCSS.some(f => Math.round(f * 10) === to);
+      if (!freqOk(rx) || (tx && !freqOk(tx)) || !toOk) { saltats++; continue; }
       const potTxt = (c[5] || "").toLowerCase();
       const pot = potTxt.startsWith("mit") || potTxt.startsWith("med") ? 1
         : potTxt.startsWith("baix") || potTxt.startsWith("baj") ? 2 : 0;
@@ -1237,7 +1242,7 @@ $("fitxerCsv").onchange = async ev => {
       canals.set(f.num, { nom: f.nom, rx: f.rx, tx: f.tx, toTx: f.toTx, pot: f.pot,
         estret: f.estret, esborrat: false, nou: !existent, orig: existent ? existent.orig : null });
     }
-    registra(t("importats", { n: files.length }));
+    registra(t("importats", { n: files.length }) + (saltats ? " " + t("csvSaltats", { n: saltats }) : ""));
     mostraCanals(true);
   } catch (e) { mostraError(e.message || String(e)); }
 };
@@ -1250,7 +1255,10 @@ const exportaCsv = () => {
     if (c.esborrat) continue;
     const to = c.toTx >= 0x0258 ? (c.toTx / 10).toFixed(1) : "";
     const pot = [t("potAlta"), t("potMitjana"), t("potBaixa")][c.pot] || t("potAlta");
-    linies.push([num, c.nom, c.rx.toFixed(5), c.tx ? c.tx.toFixed(5) : "", to, pot,
+    let nomSegur = c.nom;
+    if (/^[=+@\-]/.test(nomSegur)) nomSegur = "'" + nomSegur;
+    if (/[",]/.test(nomSegur)) nomSegur = '"' + nomSegur.replace(/"/g, '""') + '"';
+    linies.push([num, nomSegur, c.rx.toFixed(5), c.tx ? c.tx.toFixed(5) : "", to, pot,
       c.estret ? t("ampleEstret") : t("ampleAmple")].join(","));
     n++;
   }
